@@ -1,6 +1,6 @@
 cask "agentdesign" do
-  version "3.0.0"
-  sha256 "9466fb45207fc15c95a8cb0fe380ae4262672fc364f12b97f3f156857032c1f2"
+  version "3.0.1"
+  sha256 "3e23dfe7a7966c5e491e29525769f67bbe5ee4212636a98b10663f69079e40a5"
 
   url "https://getagentdesign.com/api/download/#{version}/AgentDesign-#{version}.dmg"
   name "AgentDesign"
