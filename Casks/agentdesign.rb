@@ -1,28 +1,65 @@
 cask "agentdesign" do
-  version "3.1.1"
-  sha256 "54be8a8ff4f6fee8583a8c92936071e067921cf969ee57b497601b56a69f8aaa"
+  on_macos do
+    version "3.1.1"
+    sha256 "54be8a8ff4f6fee8583a8c92936071e067921cf969ee57b497601b56a69f8aaa"
 
-  url "https://getagentdesign.com/api/download/#{version}/AgentDesign-#{version}.dmg"
+    url "https://getagentdesign.com/api/download/#{version}/AgentDesign-#{version}.dmg"
+
+    livecheck do
+      url "https://downloads.getagentdesign.com/latest.json"
+      strategy :json do |json|
+        json["version"]
+      end
+    end
+
+    depends_on arch: :arm64
+    depends_on macos: ">= :sequoia"
+
+    app "AgentDesign.app"
+
+    zap trash: [
+      "~/Library/Application Support/AgentDesign",
+      "~/Library/Caches/com.getagentdesign.mac",
+      "~/Library/Preferences/com.getagentdesign.mac.plist",
+    ]
+  end
+  on_linux do
+    version "3.1.2"
+    sha256 "5032266e2433a458a75e719039e02285d3d335d5c0e5cedb9bbf0de6c83a9c00"
+
+    url "https://getagentdesign.com/api/download/#{version}/agentdesign_#{version}_amd64.deb"
+
+    livecheck do
+      skip "The app updates itself"
+    end
+
+    depends_on arch: :x86_64
+
+    container type: :naked
+
+    # The app is a system package (Ubuntu 22.04, Debian 12 or newer): apt adds the libraries it needs.
+    installer script: {
+      executable: "/usr/bin/apt-get",
+      args:       ["install", "--yes", "#{staged_path}/agentdesign_#{version}_amd64.deb"],
+      sudo:       true,
+    }
+
+    uninstall script: {
+      executable: "/usr/bin/apt-get",
+      args:       ["remove", "--yes", "agentdesign"],
+      sudo:       true,
+    }
+
+    zap trash: [
+      "~/.cache/com.getagentdesign.linux",
+      "~/.local/share/AgentDesign",
+      "~/.local/share/com.getagentdesign.linux",
+    ]
+  end
+
   name "AgentDesign"
   desc "Local design workspace where AI agents draw and review your app's screens"
   homepage "https://getagentdesign.com/"
 
-  livecheck do
-    url "https://downloads.getagentdesign.com/latest.json"
-    strategy :json do |json|
-      json["version"]
-    end
-  end
-
   auto_updates true
-  depends_on arch: :arm64
-  depends_on macos: ">= :sequoia"
-
-  app "AgentDesign.app"
-
-  zap trash: [
-    "~/Library/Application Support/AgentDesign",
-    "~/Library/Caches/com.getagentdesign.mac",
-    "~/Library/Preferences/com.getagentdesign.mac.plist",
-  ]
 end
