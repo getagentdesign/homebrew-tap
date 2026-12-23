@@ -1,7 +1,7 @@
 cask "agentdesign" do
   on_macos do
-    version "3.1.1"
-    sha256 "54be8a8ff4f6fee8583a8c92936071e067921cf969ee57b497601b56a69f8aaa"
+    version "3.1.2"
+    sha256 "28355d1f1f973055fbcb4ad2e801efd8dcd70283d9ad625433c0afdfa9dcc7f2"
 
     url "https://getagentdesign.com/api/download/#{version}/AgentDesign-#{version}.dmg"
 
