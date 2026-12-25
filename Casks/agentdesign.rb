@@ -1,7 +1,7 @@
 cask "agentdesign" do
   on_macos do
-    version "3.1.2"
-    sha256 "28355d1f1f973055fbcb4ad2e801efd8dcd70283d9ad625433c0afdfa9dcc7f2"
+    version "3.2.0"
+    sha256 "74b1de210ba9f7450e8baaebc1e2cffddf5d29ead5c78f284872cf7f41d24515"
 
     url "https://getagentdesign.com/api/download/#{version}/AgentDesign-#{version}.dmg"
 
@@ -24,8 +24,8 @@ cask "agentdesign" do
     ]
   end
   on_linux do
-    version "3.1.2"
-    sha256 "5032266e2433a458a75e719039e02285d3d335d5c0e5cedb9bbf0de6c83a9c00"
+    version "3.2.0"
+    sha256 "3fdcf8599f168873a502f99d32b6517a72016c401ac9e2669257e4e4c0035b65"
 
     url "https://getagentdesign.com/api/download/#{version}/agentdesign_#{version}_amd64.deb"
 
@@ -37,7 +37,7 @@ cask "agentdesign" do
 
     container type: :naked
 
-    # The app is a system package (Ubuntu 22.04, Debian 12 or newer): apt adds the libraries it needs.
+    # The app is a system package (Ubuntu 24.04 or later; agents need Linux kernel 6.2 or later): apt adds the libraries it needs.
     installer script: {
       executable: "/usr/bin/apt-get",
       args:       ["install", "--yes", "#{staged_path}/agentdesign_#{version}_amd64.deb"],
